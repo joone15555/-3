@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <title>خريطة ومسار وصوت</title>
+  <title>خريطة مع مسار وصوت</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link
@@ -72,7 +72,7 @@
   let routingControl = null;
   let userCoords = null;
 
-  // جرب نحدد الموقع عند بدء الصفحة
+  // تحديد الموقع الحالي
   map.locate({ setView: false, maxZoom: 16 });
 
   map.on("locationfound", (e) => {
@@ -84,9 +84,10 @@
     alert(
       "تعذر تحديد موقعك، سيتم استخدام نقطة ثابتة كبداية."
     );
-    userCoords = [21.4225, 39.8262]; // نقطة ثابتة (باب الحرم مثلاً)
+    userCoords = [21.4225, 39.8262]; // نقطة ثابتة (باب الحرم)
   });
 
+  // دالة تشغيل الصوت
   function speak(text) {
     if ("speechSynthesis" in window) {
       const utterance = new SpeechSynthesisUtterance(text);
@@ -97,6 +98,7 @@
     }
   }
 
+  // رسم المسار والنطق عند اختيار مكان
   function goTo(id) {
     if (!userCoords) {
       alert("لم يتم تحديد موقعك بعد، الرجاء الانتظار أو السماح بالوصول.");
@@ -105,6 +107,7 @@
 
     const dest = locations[id].coords;
 
+    // إزالة المسار القديم إذا كان موجود
     if (routingControl) {
       map.removeControl(routingControl);
     }
